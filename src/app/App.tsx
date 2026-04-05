@@ -8,12 +8,16 @@ import { AuthDialog } from './components/AuthDialog';
 import { HomePage } from './pages/HomePage';
 import { CoursesPage } from './pages/CoursesPage';
 import { CourseDetailPage } from './pages/CourseDetailPage';
+import { LessonPlayerPage } from './pages/LessonPlayerPage';
 import { MyLearningPage } from './pages/MyLearningPage';
 import { CartPage } from './pages/CartPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { InstructorSignupPage } from './pages/InstructorSignupPage';
+import { InstructorDashboardPage } from './pages/InstructorDashboardPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { MessagesPage } from './pages/MessagesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { Toaster } from './components/ui/sonner';
 import { PageTransition } from './components/ui/PageTransition';
@@ -32,8 +36,12 @@ function App() {
                 <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
                 <Route path="/courses" element={<PageTransition><CoursesPage /></PageTransition>} />
                 <Route path="/course/:id" element={<PageTransition><CourseDetailPage /></PageTransition>} />
+                <Route path="/course/:id/lesson/:lessonId" element={<LessonPlayerPage />} />
                 <Route path="/my-learning" element={<PageTransition><MyLearningPage /></PageTransition>} />
                 <Route path="/cart" element={<PageTransition><CartPage /></PageTransition>} />
+                <Route path="/messages" element={<PageTransition><MessagesPage /></PageTransition>} />
+                <Route path="/instructor/dashboard" element={<PageTransition><InstructorDashboardPage /></PageTransition>} />
+                <Route path="/admin" element={<PageTransition><AdminDashboardPage /></PageTransition>} />
                 <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
                 <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
                 <Route path="/profile" element={<PageTransition><ProfilePage /></PageTransition>} />
@@ -41,7 +49,11 @@ function App() {
                 <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
               </Routes>
             </main>
-            <Footer />
+            {/* Hide footer on lesson player (full-screen) */}
+            <Routes>
+              <Route path="/course/:id/lesson/:lessonId" element={null} />
+              <Route path="*" element={<Footer />} />
+            </Routes>
             <AuthDialog open={authDialogOpen} onOpenChange={setAuthDialogOpen} />
             <Toaster position="bottom-right" />
           </div>
